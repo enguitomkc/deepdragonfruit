@@ -3,7 +3,9 @@ import { View, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Spacing } from '@/constants/theme';
 import { Typo } from '@/components/ui/Typography';
-import { Surface } from '@/components/ui/Surface';
+import { HeroBanner } from '@/components/home/HeroBanner';
+import { RecentScans } from '@/components/home/RecentScans';
+import { LearnPreview } from '@/components/home/LearnPreview';
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
@@ -18,23 +20,18 @@ export default function HomeScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <Surface level="base" style={styles.header}>
+        <View style={styles.header}>
           <Typo variant="headlineMd" color={Colors.onSurface}>
             DeepDragonFruit
           </Typo>
-          <Typo variant="bodyMd" color={Colors.onSurfaceVariant} style={{ marginTop: 4 }}>
+          <Typo variant="bodyMd" color={Colors.onSurfaceVariant} style={styles.headerSubtitle}>
             AI-powered plant disease detection
           </Typo>
-        </Surface>
+        </View>
 
-        <Surface level="high" radius="lg" style={styles.heroBanner}>
-          <Typo variant="headlineSm" color={Colors.onSurface}>
-            Protect Your Harvest
-          </Typo>
-          <Typo variant="bodyMd" color={Colors.onSurfaceVariant} style={{ marginTop: Spacing[2] }}>
-            Scan your dragon fruit plants for diseases and get instant AI recommendations.
-          </Typo>
-        </Surface>
+        <HeroBanner />
+        <RecentScans />
+        <LearnPreview />
       </ScrollView>
     </View>
   );
@@ -49,15 +46,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    gap: Spacing[4],
+    gap: Spacing[6],
     padding: Spacing[4],
   },
   header: {
-    paddingVertical: Spacing[4],
+    paddingVertical: Spacing[2],
   },
-  heroBanner: {
-    padding: Spacing[6],
-    minHeight: 160,
-    justifyContent: 'flex-end',
+  headerSubtitle: {
+    marginTop: 3,
   },
 });
