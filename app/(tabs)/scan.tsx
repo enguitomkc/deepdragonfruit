@@ -1,33 +1,88 @@
-import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors, Spacing } from '@/constants/theme';
-import { Typo } from '@/components/ui/Typography';
+import React, { useState, useCallback } from 'react';
+import { View, StyleSheet, Alert } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Colors } from '@/constants/theme';
+import { CameraCapture } from '@/components/scan/CameraCapture';
+import { ImagePreview } from '@/components/scan/ImagePreview';
+import { ScanLoadingOverlay } from '@/components/scan/ScanLoadingOverlay';
+import { useClassification } from '@/hooks/useClassification';
+
+type Phase = 'camera' | 'preview' | 'processing';
 
 export default function ScanScreen() {
-  const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const { classify } = useClassification();
 
-  return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
-      <Typo variant="headlineMd" color={Colors.onSurface} style={styles.title}>
-        Scan Plant
-      </Typo>
-      <Typo variant="bodyMd" color={Colors.onSurfaceVariant}>
-        Camera integration coming in Phase 3
-      </Typo>
-    </View>
-  );
+  const [phase, setPhase] = useState<Phase>('camera');
+  const [capturedUri, setCapturedUri] = useState<string | null>(null);
+
+  const handleCapture = useCallback((uri: string) => {
+    setCapturedUri(uri);
+    setPhase('preview');
+  }, []);
+
+  const handleRetake = useCallback(() => {
+    setCapturedUri(null);
+    setPhase('camera');
+  }, []);
+
+  const handleConfirm = useCallback(async () => {
+    if (!capturedUri) return;
+    setPhase('processing');
+
+    const scan = await classify(capturedUri);
+
+    if (scan) {
+      router.push(`/results/${scan.id}`);
+      // Reset to camera after navigation so screen is fresh on return
+      setTimeout(() => {
+        setCapturedUri(null);
+        setPhase('camera');
+      }, 500);
+    } else {
+      setPhase('preview');
+      Alert.alert(
+        'Scan Failed',
+        'Could not analyse the image. Please try again with a clearer photo.',
+        [{ text: 'OK' }]
+      );
+    }
+  }, [capturedUri, classify, router]);
+
+  if (phase === 'camera') {
+    return (
+      <View style={styles.container}>
+        <CameraCapture onCapture={handleCapture} />
+      </View>
+    );
+  }
+
+  if (phase === 'preview' && capturedUri) {
+    return (
+      <View style={styles.container}>
+        <ImagePreview
+          uri={capturedUri}
+          onConfirm={handleConfirm}
+          onRetake={handleRetake}
+        />
+      </View>
+    );
+  }
+
+  if (phase === 'processing' && capturedUri) {
+    return (
+      <View style={styles.container}>
+        <ScanLoadingOverlay imageUri={capturedUri} />
+      </View>
+    );
+  }
+
+  return null;
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: Spacing[4],
-  },
-  title: {
-    marginBottom: Spacing[2],
   },
 });

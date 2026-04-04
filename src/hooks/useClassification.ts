@@ -24,16 +24,18 @@ export function useClassification() {
       setState({ isLoading: true, error: null, result: null });
 
       try {
-        const [processed] = await Promise.all([
+        // Run preprocessing and thumbnail creation in parallel
+        const [processed, thumbnailUri] = await Promise.all([
           preprocessForInference(imageUri),
+          createThumbnail(imageUri),
         ]);
 
         const result = await classifyImage(processed.uri);
-        const thumbnailUri = await createThumbnail(imageUri);
 
         const scan: ScanRecord = {
           id: generateScanId(),
           imageUri: thumbnailUri,
+          fullImageUri: imageUri,
           result,
           timestamp: Date.now(),
         };

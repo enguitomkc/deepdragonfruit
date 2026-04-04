@@ -13,7 +13,10 @@ export interface ClassificationResult {
 
 export interface ScanRecord {
   id: string;
+  /** Thumbnail URI used for lists / recent scans. */
   imageUri: string;
+  /** Full-resolution URI for the results screen (not persisted). */
+  fullImageUri?: string;
   result: ClassificationResult;
   timestamp: number;
 }

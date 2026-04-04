@@ -49,7 +49,14 @@
         }
       ],
       "expo-camera",
-      "expo-image-picker"
+      "expo-image-picker",
+      [
+        "react-native-fast-tflite",
+        {
+          "enableCoreMLDelegate": true,
+          "enableAndroidGpuLibraries": true
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
