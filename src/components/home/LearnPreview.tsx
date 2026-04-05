@@ -107,7 +107,7 @@ export function LearnPreview() {
           <ArticleCard
             key={article.id}
             article={article}
-            onPress={() => router.push('/(tabs)/learn')}
+            onPress={() => router.push(`/learn/${article.id}`)}
           />
         ))}
       </ScrollView>

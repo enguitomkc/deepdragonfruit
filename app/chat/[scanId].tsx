@@ -243,9 +243,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: Spacing[4],
     paddingVertical: Spacing[3],
-    backgroundColor: Colors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.surfaceContainerHigh,
+    backgroundColor: Colors.surfaceContainerLow,
   },
   headerButton: {
     width: 44,

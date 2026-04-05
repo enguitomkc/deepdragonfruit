@@ -15,7 +15,15 @@
  */
 
 import * as FileSystem from 'expo-file-system';
+import Constants from 'expo-constants';
 import type { ClassificationResult } from '@/types';
+
+/**
+ * True when running inside Expo Go.
+ * TFLite's native module is not registered in Expo Go, so we fall straight to
+ * mock inference instead of surfacing a noisy TurboModuleRegistry error.
+ */
+const IS_EXPO_GO = Constants.appOwnership === 'expo';
 
 // ─── Configuration ────────────────────────────────────────────────────────────
 
@@ -46,6 +54,12 @@ let cachedModel: import('react-native-fast-tflite').TensorflowModel | null = nul
 export async function loadModel(): Promise<void> {
   if (modelState !== 'idle') return;
   modelState = 'loading';
+
+  if (IS_EXPO_GO) {
+    console.info('[MLService] Running in Expo Go — using mock inference (TFLite requires a Dev Build).');
+    modelState = 'unavailable';
+    return;
+  }
 
   try {
     const { loadTensorflowModel } = await import('react-native-fast-tflite');
