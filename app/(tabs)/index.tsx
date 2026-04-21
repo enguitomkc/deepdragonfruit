@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, ScrollView, StyleSheet } from 'react-native';
+import { View, ScrollView, StyleSheet, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Spacing } from '@/constants/theme';
 import { Typo } from '@/components/ui/Typography';
@@ -21,12 +21,19 @@ export default function HomeScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
-          <Typo variant="headlineMd" color={Colors.onSurface}>
-            DeepDragonFruit
-          </Typo>
-          <Typo variant="bodyMd" color={Colors.onSurfaceVariant} style={styles.headerSubtitle}>
-            AI-powered plant disease detection
-          </Typo>
+          <View style={styles.headerRow}>
+            <Image
+              source={require('../../assets/images/ddf_logo.png')}
+              style={styles.logo}
+              resizeMode='contain'
+              accessibilityLabel='DeepDragonFruit logo'
+            />
+            <View style={styles.headerTitles}>
+              <Typo variant='headlineMd' color={Colors.primary}>
+                DeepDragonFruit
+              </Typo>
+            </View>
+          </View>
         </View>
 
         <HeroBanner />
@@ -51,6 +58,19 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingVertical: Spacing[2],
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing[3],
+  },
+  logo: {
+    width: 52,
+    height: 52,
+  },
+  headerTitles: {
+    flex: 1,
+    minWidth: 0,
   },
   headerSubtitle: {
     marginTop: 3,

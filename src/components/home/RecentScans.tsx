@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { View, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useScanStore } from '@/store/useScanStore';
 import { Colors, BorderRadius, Spacing } from '@/constants/theme';
@@ -35,7 +36,7 @@ function ScanItem({ scan, onPress }: { scan: ScanRecord; onPress: () => void }) 
             />
           ) : (
             <View style={[styles.thumbnailImg, styles.thumbnailPlaceholder]}>
-              <View style={styles.placeholderLeaf} />
+              <Ionicons name="image-outline" size={28} color={Colors.onSurfaceVariant} />
             </View>
           )}
         </View>
@@ -71,12 +72,7 @@ function EmptyState() {
     <DataLeaf style={styles.emptyCard} padding={Spacing[8]}>
       <View style={styles.emptyIconWrap}>
         <View style={styles.emptyCircle}>
-          <View style={[styles.corner, styles.cornerTL]} />
-          <View style={[styles.corner, styles.cornerTR]} />
-          <View style={[styles.corner, styles.cornerBL]} />
-          <View style={[styles.corner, styles.cornerBR]} />
-          <View style={styles.crossH} />
-          <View style={styles.crossV} />
+          <Ionicons name="scan-outline" size={40} color={Colors.onSurfaceVariant} />
         </View>
       </View>
       <Typo variant="titleMd" color={Colors.onSurface} style={styles.emptyTitle}>
@@ -129,10 +125,6 @@ export function RecentScans() {
   );
 }
 
-const CORNER = 13;
-const THICKNESS = 2.5;
-const INSET = 16;
-
 const styles = StyleSheet.create({
   sectionHeader: {
     flexDirection: 'row',
@@ -156,55 +148,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surfaceContainerHighest,
     alignItems: 'center',
     justifyContent: 'center',
-    position: 'relative',
-  },
-  corner: {
-    position: 'absolute',
-    width: CORNER,
-    height: CORNER,
-    borderColor: Colors.onSurfaceVariant,
-  },
-  cornerTL: {
-    top: INSET,
-    left: INSET,
-    borderTopWidth: THICKNESS,
-    borderLeftWidth: THICKNESS,
-    borderTopLeftRadius: 2,
-  },
-  cornerTR: {
-    top: INSET,
-    right: INSET,
-    borderTopWidth: THICKNESS,
-    borderRightWidth: THICKNESS,
-    borderTopRightRadius: 2,
-  },
-  cornerBL: {
-    bottom: INSET,
-    left: INSET,
-    borderBottomWidth: THICKNESS,
-    borderLeftWidth: THICKNESS,
-    borderBottomLeftRadius: 2,
-  },
-  cornerBR: {
-    bottom: INSET,
-    right: INSET,
-    borderBottomWidth: THICKNESS,
-    borderRightWidth: THICKNESS,
-    borderBottomRightRadius: 2,
-  },
-  crossH: {
-    position: 'absolute',
-    width: 14,
-    height: 2,
-    borderRadius: 1,
-    backgroundColor: `${Colors.onSurfaceVariant}66`,
-  },
-  crossV: {
-    position: 'absolute',
-    width: 2,
-    height: 14,
-    borderRadius: 1,
-    backgroundColor: `${Colors.onSurfaceVariant}66`,
   },
   emptyTitle: {
     textAlign: 'center',
@@ -238,12 +181,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surfaceContainerHighest,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  placeholderLeaf: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: Colors.secondaryContainer,
   },
   scanInfo: {
     flex: 1,

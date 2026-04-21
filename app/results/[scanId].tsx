@@ -19,36 +19,7 @@ import { KeyFindings } from '@/components/results/KeyFindings';
 import { useScanStore } from '@/store/useScanStore';
 import { getDiseaseInfo } from '@/constants/diseases';
 import type { ScanRecord } from '@/types';
-
-function BackArrow() {
-  return (
-    <View style={arrowStyles.container}>
-      <View style={[arrowStyles.arm, arrowStyles.armTop]} />
-      <View style={arrowStyles.shaft} />
-      <View style={[arrowStyles.arm, arrowStyles.armBottom]} />
-    </View>
-  );
-}
-
-const arrowStyles = StyleSheet.create({
-  container: { width: 20, height: 20, justifyContent: 'center' },
-  shaft: {
-    width: 14,
-    height: 2,
-    backgroundColor: Colors.onSurface,
-    borderRadius: 1,
-  },
-  arm: {
-    position: 'absolute',
-    width: 8,
-    height: 2,
-    backgroundColor: Colors.onSurface,
-    borderRadius: 1,
-    left: 0,
-  },
-  armTop: { transform: [{ rotate: '45deg' }], top: 5 },
-  armBottom: { transform: [{ rotate: '-45deg' }], bottom: 5 },
-});
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 function ScanImage({ scan }: { scan: ScanRecord }) {
   const imageUri = scan.fullImageUri ?? scan.imageUri;
@@ -57,10 +28,14 @@ function ScanImage({ scan }: { scan: ScanRecord }) {
       <Image
         source={{ uri: imageUri }}
         style={imageStyles.image}
-        resizeMode="cover"
+        resizeMode='cover'
       />
       <View style={imageStyles.overlay}>
-        <Typo variant="labelSm" color="rgba(255,255,255,0.8)" style={imageStyles.label}>
+        <Typo
+          variant='labelSm'
+          color='rgba(255,255,255,0.8)'
+          style={imageStyles.label}
+        >
           Scanned Image
         </Typo>
       </View>
@@ -97,13 +72,25 @@ function NotFound() {
   const router = useRouter();
   return (
     <View style={notFoundStyles.container}>
-      <Typo variant="headlineSm" color={Colors.onSurface} style={notFoundStyles.title}>
+      <Typo
+        variant='headlineSm'
+        color={Colors.onSurface}
+        style={notFoundStyles.title}
+      >
         Scan not found
       </Typo>
-      <Typo variant="bodyMd" color={Colors.onSurfaceVariant} style={notFoundStyles.body}>
+      <Typo
+        variant='bodyMd'
+        color={Colors.onSurfaceVariant}
+        style={notFoundStyles.body}
+      >
         This scan result is no longer available.
       </Typo>
-      <Button variant="ghost" onPress={() => router.replace('/(tabs)')} style={notFoundStyles.btn}>
+      <Button
+        variant='ghost'
+        onPress={() => router.replace('/(tabs)')}
+        style={notFoundStyles.btn}
+      >
         Go Home
       </Button>
     </View>
@@ -111,7 +98,12 @@ function NotFound() {
 }
 
 const notFoundStyles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing[6] },
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: Spacing[6],
+  },
   title: { marginBottom: Spacing[2], textAlign: 'center' },
   body: { textAlign: 'center', marginBottom: Spacing[6] },
   btn: { minWidth: 140 },
@@ -134,7 +126,7 @@ export default function ResultsScreen() {
   if (!isLoaded) {
     return (
       <View style={[styles.container, styles.center]}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <ActivityIndicator size='large' color={Colors.primary} />
       </View>
     );
   }
@@ -147,10 +139,6 @@ export default function ResultsScreen() {
     );
   }
 
-  const handleTalkToAI = () => {
-    router.push(`/chat/${scanId}`);
-  };
-
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       {/* Header */}
@@ -159,13 +147,17 @@ export default function ResultsScreen() {
           style={styles.backButton}
           onPress={() => router.back()}
           activeOpacity={0.7}
-          accessibilityLabel="Go back"
+          accessibilityLabel='Go back'
           hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
         >
-          <BackArrow />
+          <Ionicons name='chevron-back' size={24} color={Colors.onSurface} />
         </TouchableOpacity>
 
-        <Typo variant="titleLg" color={Colors.onSurface} style={styles.headerTitle}>
+        <Typo
+          variant='titleLg'
+          color={Colors.onSurface}
+          style={styles.headerTitle}
+        >
           Diagnosis Results
         </Typo>
 
@@ -175,7 +167,10 @@ export default function ResultsScreen() {
 
       {/* Scrollable content */}
       <ScrollView
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + Spacing[4] }]}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: insets.bottom + Spacing[4] },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {/* Disease Status Banner */}
@@ -186,8 +181,14 @@ export default function ResultsScreen() {
 
         {/* Confidence + Severity row */}
         <View style={styles.statsRow}>
-          <ConfidenceBadge confidence={scan.result.confidence} style={styles.statCard} />
-          <SeverityIndicator diseaseInfo={diseaseInfo} style={styles.statCard} />
+          <ConfidenceBadge
+            confidence={scan.result.confidence}
+            style={styles.statCard}
+          />
+          <SeverityIndicator
+            diseaseInfo={diseaseInfo}
+            style={styles.statCard}
+          />
         </View>
 
         {/* Key Findings */}
@@ -195,17 +196,6 @@ export default function ResultsScreen() {
           symptoms={diseaseInfo.symptoms}
           description={diseaseInfo.description}
         />
-
-        {/* Talk to AI Expert CTA */}
-        <Button
-          variant="primary"
-          size="lg"
-          fullWidth
-          onPress={handleTalkToAI}
-          style={styles.ctaButton}
-        >
-          Talk to AI Expert
-        </Button>
       </ScrollView>
     </View>
   );
@@ -248,8 +238,5 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-  },
-  ctaButton: {
-    marginTop: Spacing[2],
   },
 });

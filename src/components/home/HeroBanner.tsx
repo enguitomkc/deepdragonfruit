@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { Colors, BorderRadius, Spacing, Shadows } from '@/constants/theme';
 import { Typo } from '@/components/ui/Typography';
@@ -44,10 +45,7 @@ export function HeroBanner() {
             <Typo variant="labelLg" style={styles.ctaText}>
               Scan Plant
             </Typo>
-            <View style={styles.ctaArrow}>
-              <View style={styles.arrowLine} />
-              <View style={styles.arrowHead} />
-            </View>
+            <Ionicons name="arrow-forward" size={22} color={Colors.primary} />
           </View>
         </View>
       </LinearGradient>
@@ -128,24 +126,5 @@ const styles = StyleSheet.create({
   },
   ctaText: {
     color: Colors.primary,
-  },
-  ctaArrow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  arrowLine: {
-    width: 14,
-    height: 2,
-    backgroundColor: Colors.primary,
-    borderRadius: 1,
-  },
-  arrowHead: {
-    width: 7,
-    height: 7,
-    borderTopWidth: 2,
-    borderRightWidth: 2,
-    borderColor: Colors.primary,
-    transform: [{ rotate: '45deg' }],
-    marginLeft: -4,
   },
 });

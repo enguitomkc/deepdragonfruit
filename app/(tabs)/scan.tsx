@@ -26,6 +26,10 @@ export default function ScanScreen() {
     setPhase('camera');
   }, []);
 
+  const handleBack = useCallback(() => {
+    router.navigate('/(tabs)');
+  }, [router]);
+
   const handleConfirm = useCallback(async () => {
     if (!capturedUri) return;
     setPhase('processing');
@@ -44,7 +48,7 @@ export default function ScanScreen() {
       Alert.alert(
         'Scan Failed',
         'Could not analyse the image. Please try again with a clearer photo.',
-        [{ text: 'OK' }]
+        [{ text: 'OK' }],
       );
     }
   }, [capturedUri, classify, router]);
@@ -52,7 +56,7 @@ export default function ScanScreen() {
   if (phase === 'camera') {
     return (
       <View style={styles.container}>
-        <CameraCapture onCapture={handleCapture} />
+        <CameraCapture onCapture={handleCapture} onBack={handleBack} />
       </View>
     );
   }

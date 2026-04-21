@@ -4,14 +4,14 @@
     "slug": "deepdragonfruit",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/images/ddf_logo.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "scheme": "deepdragonfruit",
     "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#f9faf4"
+      "image": "./assets/images/ddf_splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#000000"
     },
     "ios": {
       "supportsTablet": false,
@@ -19,12 +19,16 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#f9faf4"
+        "foregroundImage": "./assets/images/ddf_logo.png",
+        "backgroundColor": "#000000"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.deepdragonfruit.app"
+      "package": "com.deepdragonfruit.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -32,22 +36,6 @@
     },
     "plugins": [
       "expo-router",
-      [
-        "expo-font",
-        {
-          "fonts": [
-            "./assets/fonts/Manrope-Regular.ttf",
-            "./assets/fonts/Manrope-Medium.ttf",
-            "./assets/fonts/Manrope-SemiBold.ttf",
-            "./assets/fonts/Manrope-Bold.ttf",
-            "./assets/fonts/Manrope-ExtraBold.ttf",
-            "./assets/fonts/Lexend-Regular.ttf",
-            "./assets/fonts/Lexend-Medium.ttf",
-            "./assets/fonts/Lexend-SemiBold.ttf",
-            "./assets/fonts/Lexend-Bold.ttf"
-          ]
-        }
-      ],
       "expo-camera",
       "expo-image-picker",
       [
@@ -60,6 +48,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "9ad56fc6-02fd-46af-919d-82b7c814f375"
+      }
     }
   }
 }

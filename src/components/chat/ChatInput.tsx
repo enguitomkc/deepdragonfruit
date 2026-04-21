@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Platform,
 } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors, BorderRadius, Spacing, Typography } from '@/constants/theme';
 
 interface ChatInputProps {
@@ -13,37 +14,6 @@ interface ChatInputProps {
   onCancel: () => void;
   isStreaming: boolean;
   disabled?: boolean;
-}
-
-function SendIcon() {
-  return (
-    <View
-      style={{
-        width: 0,
-        height: 0,
-        borderTopWidth: 7,
-        borderBottomWidth: 7,
-        borderLeftWidth: 12,
-        borderTopColor: 'transparent',
-        borderBottomColor: 'transparent',
-        borderLeftColor: Colors.onPrimary,
-        marginLeft: 2,
-      }}
-    />
-  );
-}
-
-function StopIcon() {
-  return (
-    <View
-      style={{
-        width: 13,
-        height: 13,
-        backgroundColor: Colors.onPrimary,
-        borderRadius: 2,
-      }}
-    />
-  );
 }
 
 export function ChatInput({
@@ -86,7 +56,7 @@ export function ChatInput({
             activeOpacity={0.8}
             accessibilityLabel="Stop generating"
           >
-            <StopIcon />
+            <Ionicons name="stop" size={20} color={Colors.onPrimary} />
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
@@ -96,7 +66,7 @@ export function ChatInput({
             activeOpacity={0.8}
             accessibilityLabel="Send message"
           >
-            <SendIcon />
+            <Ionicons name="send" size={20} color={Colors.onPrimary} />
           </TouchableOpacity>
         )}
       </View>

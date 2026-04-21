@@ -5,6 +5,7 @@ import React from 'react';
 import { View, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors, BorderRadius, Spacing, Shadows } from '@/constants/theme';
 import { Typo } from '@/components/ui/Typography';
 import { Button } from '@/components/ui/Button';
@@ -37,7 +38,7 @@ export function ImagePreview({ uri, onConfirm, onRetake }: ImagePreviewProps) {
           activeOpacity={0.75}
           accessibilityLabel="Retake photo"
         >
-          <BackChevron />
+          <Ionicons name="chevron-back" size={24} color="#fff" />
         </TouchableOpacity>
         <Typo variant="titleMd" style={styles.topTitle}>
           Preview
@@ -78,23 +79,6 @@ export function ImagePreview({ uri, onConfirm, onRetake }: ImagePreviewProps) {
           </Button>
         </View>
       </View>
-    </View>
-  );
-}
-
-function BackChevron() {
-  return (
-    <View style={{ width: 10, height: 16, justifyContent: 'center' }}>
-      <View
-        style={{
-          width: 10,
-          height: 10,
-          borderLeftWidth: 2.5,
-          borderBottomWidth: 2.5,
-          borderColor: '#fff',
-          transform: [{ rotate: '45deg' }],
-        }}
-      />
     </View>
   );
 }

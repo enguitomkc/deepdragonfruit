@@ -16,15 +16,17 @@ type CameraType = 'front' | 'back';
 import * as ImagePicker from 'expo-image-picker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BlurView } from 'expo-blur';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors, BorderRadius, Spacing, Shadows } from '@/constants/theme';
 import { Typo } from '@/components/ui/Typography';
 import { Button } from '@/components/ui/Button';
 
 interface CameraCaptureProps {
   onCapture: (uri: string) => void;
+  onBack?: () => void;
 }
 
-export function CameraCapture({ onCapture }: CameraCaptureProps) {
+export function CameraCapture({ onCapture, onBack }: CameraCaptureProps) {
   const [permission, requestPermission] = useCameraPermissions();
   const [facing, setFacing] = useState<CameraType>('back');
   const [isTaking, setIsTaking] = useState(false);
@@ -69,31 +71,41 @@ export function CameraCapture({ onCapture }: CameraCaptureProps) {
   if (!permission) {
     return (
       <View style={styles.centeredContainer}>
-        <ActivityIndicator color={Colors.primary} size="large" />
+        <ActivityIndicator color={Colors.primary} size='large' />
       </View>
     );
   }
 
   if (!permission.granted) {
     return (
-      <View style={[styles.centeredContainer, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+      <View
+        style={[
+          styles.centeredContainer,
+          { paddingTop: insets.top, paddingBottom: insets.bottom },
+        ]}
+      >
         <View style={styles.permissionCard}>
           <View style={styles.cameraIconContainer}>
-            <CameraIcon />
+            <Ionicons name="camera-outline" size={56} color={Colors.primary} />
           </View>
-          <Typo variant="headlineSm" color={Colors.onSurface} style={styles.permissionTitle}>
+          <Typo
+            variant='headlineSm'
+            color={Colors.onSurface}
+            style={styles.permissionTitle}
+          >
             Camera Access
           </Typo>
           <Typo
-            variant="bodyMd"
+            variant='bodyMd'
             color={Colors.onSurfaceVariant}
             style={styles.permissionBody}
           >
-            DeepDragonFruit needs camera access to scan dragon fruit plants for diseases.
+            DeepDragonFruit needs camera access to scan dragon fruit plants for
+            diseases.
           </Typo>
           <Button
-            variant="primary"
-            size="lg"
+            variant='primary'
+            size='lg'
             fullWidth
             onPress={requestPermission}
             style={styles.permissionButton}
@@ -101,8 +113,8 @@ export function CameraCapture({ onCapture }: CameraCaptureProps) {
             Allow Camera
           </Button>
           <Button
-            variant="ghost"
-            size="md"
+            variant='ghost'
+            size='md'
             fullWidth
             onPress={pickFromGallery}
             style={{ marginTop: Spacing[2] }}
@@ -125,43 +137,51 @@ export function CameraCapture({ onCapture }: CameraCaptureProps) {
         facing={facing}
       />
 
-      {/* Top bar — flip button */}
+      {/* Top bar — back (left) + flip (right) */}
       <View style={[styles.topBar, { paddingTop: insets.top + Spacing[2] }]}>
+        <TouchableOpacity
+          style={styles.glassBtn}
+          onPress={onBack}
+          activeOpacity={0.75}
+          accessibilityLabel='Go back'
+        >
+          <Ionicons name="chevron-back" size={24} color="#fff" />
+        </TouchableOpacity>
         <TouchableOpacity
           style={styles.glassBtn}
           onPress={flipCamera}
           activeOpacity={0.75}
-          accessibilityLabel="Flip camera"
+          accessibilityLabel='Flip camera'
         >
-          <FlipIcon />
+          <Ionicons name="camera-reverse-outline" size={24} color="#fff" />
         </TouchableOpacity>
       </View>
 
       {/* Focus frame hint */}
-      <View style={styles.focusFrameWrapper} pointerEvents="none">
+      <View style={styles.focusFrameWrapper} pointerEvents='none'>
         <View style={styles.focusFrame}>
           <View style={[styles.corner, styles.cornerTL]} />
           <View style={[styles.corner, styles.cornerTR]} />
           <View style={[styles.corner, styles.cornerBL]} />
           <View style={[styles.corner, styles.cornerBR]} />
         </View>
-        <Typo variant="bodySm" style={styles.focusHint}>
+        <Typo variant='bodySm' style={styles.focusHint}>
           Center the plant in frame
         </Typo>
       </View>
 
       {/* Bottom controls */}
       <View style={[styles.controls, { paddingBottom: dockClearance }]}>
-        <BlurView intensity={40} tint="dark" style={styles.controlsBlur}>
+        <BlurView intensity={40} tint='dark' style={styles.controlsBlur}>
           <View style={styles.controlsRow}>
             {/* Gallery picker */}
             <TouchableOpacity
               style={styles.secondaryBtn}
               onPress={pickFromGallery}
               activeOpacity={0.75}
-              accessibilityLabel="Pick from gallery"
+              accessibilityLabel='Pick from gallery'
             >
-              <GalleryIcon />
+              <Ionicons name="images-outline" size={26} color="#fff" />
             </TouchableOpacity>
 
             {/* Shutter */}
@@ -170,10 +190,10 @@ export function CameraCapture({ onCapture }: CameraCaptureProps) {
               onPress={takePicture}
               disabled={isTaking}
               activeOpacity={0.85}
-              accessibilityLabel="Capture photo"
+              accessibilityLabel='Capture photo'
             >
               {isTaking ? (
-                <ActivityIndicator color={Colors.primary} size="small" />
+                <ActivityIndicator color={Colors.primary} size='small' />
               ) : (
                 <View style={styles.shutterInner} />
               )}
@@ -183,126 +203,6 @@ export function CameraCapture({ onCapture }: CameraCaptureProps) {
             <View style={styles.secondaryBtn} />
           </View>
         </BlurView>
-      </View>
-    </View>
-  );
-}
-
-// ─── Inline icon components ───────────────────────────────────────────────────
-
-function CameraIcon() {
-  return (
-    <View style={{ alignItems: 'center', justifyContent: 'center', width: 56, height: 56 }}>
-      <View
-        style={{
-          width: 40,
-          height: 30,
-          borderRadius: 6,
-          borderWidth: 3,
-          borderColor: Colors.primary,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <View
-          style={{
-            width: 14,
-            height: 14,
-            borderRadius: 7,
-            borderWidth: 2.5,
-            borderColor: Colors.primary,
-          }}
-        />
-      </View>
-      <View
-        style={{
-          width: 12,
-          height: 8,
-          borderTopLeftRadius: 4,
-          borderTopRightRadius: 4,
-          backgroundColor: Colors.primary,
-          marginTop: -3,
-        }}
-      />
-    </View>
-  );
-}
-
-function FlipIcon() {
-  return (
-    <View style={{ width: 22, height: 22, alignItems: 'center', justifyContent: 'center' }}>
-      {/* Two arrows forming a circle — simplified */}
-      <View
-        style={{
-          width: 18,
-          height: 18,
-          borderRadius: 9,
-          borderWidth: 2.5,
-          borderColor: '#fff',
-          borderTopColor: 'transparent',
-          transform: [{ rotate: '-45deg' }],
-        }}
-      />
-      <View
-        style={{
-          position: 'absolute',
-          top: 0,
-          right: 0,
-          width: 0,
-          height: 0,
-          borderLeftWidth: 5,
-          borderRightWidth: 0,
-          borderBottomWidth: 5,
-          borderLeftColor: 'transparent',
-          borderRightColor: 'transparent',
-          borderBottomColor: '#fff',
-          transform: [{ rotate: '45deg' }],
-        }}
-      />
-    </View>
-  );
-}
-
-function GalleryIcon() {
-  return (
-    <View style={{ width: 26, height: 26, alignItems: 'center', justifyContent: 'center' }}>
-      <View
-        style={{
-          width: 22,
-          height: 19,
-          borderRadius: 3,
-          borderWidth: 2,
-          borderColor: '#fff',
-          alignItems: 'center',
-          justifyContent: 'flex-end',
-          overflow: 'hidden',
-          paddingBottom: 1,
-        }}
-      >
-        {/* Mountain hint */}
-        <View
-          style={{
-            width: 0,
-            height: 0,
-            borderLeftWidth: 6,
-            borderRightWidth: 6,
-            borderBottomWidth: 7,
-            borderLeftColor: 'transparent',
-            borderRightColor: 'transparent',
-            borderBottomColor: 'rgba(255,255,255,0.6)',
-            marginRight: 4,
-          }}
-        />
-        <View
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: 7,
-            backgroundColor: 'rgba(255,255,255,0.25)',
-          }}
-        />
       </View>
     </View>
   );
@@ -354,7 +254,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     flexDirection: 'row',
-    justifyContent: 'flex-end',
+    justifyContent: 'space-between',
     paddingHorizontal: Spacing[4],
   },
   glassBtn: {
@@ -453,7 +353,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.primary,
   },
   secondaryBtn: {
     width: 48,

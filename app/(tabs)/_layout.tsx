@@ -2,115 +2,9 @@ import React from 'react';
 import { Tabs, useRouter, usePathname } from 'expo-router';
 import { View, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BlurView } from 'expo-blur';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors, BorderRadius, Spacing, Typography } from '@/constants/theme';
 import { Typo } from '@/components/ui/Typography';
-
-// Simple SVG-free icon components using Unicode / emoji-free approach
-function HomeIcon({ active }: { active: boolean }) {
-  return (
-    <View style={[iconStyles.base, active && iconStyles.activeContainer]}>
-      <View style={[iconStyles.homeRoof, active && iconStyles.activeIcon]} />
-      <View style={[iconStyles.homeBody, active && iconStyles.activeBody]} />
-    </View>
-  );
-}
-
-function ScanIcon({ active }: { active: boolean }) {
-  return (
-    <View style={[iconStyles.base, active && iconStyles.activeContainer]}>
-      <View style={[iconStyles.scanOuter, active && iconStyles.activeScanOuter]}>
-        <View style={[iconStyles.scanInner, active && iconStyles.activeScanInner]} />
-      </View>
-    </View>
-  );
-}
-
-function LearnIcon({ active }: { active: boolean }) {
-  return (
-    <View style={[iconStyles.base, active && iconStyles.activeContainer]}>
-      <View style={[iconStyles.bookCover, active && iconStyles.activeIcon]}>
-        <View style={[iconStyles.bookLine, active && iconStyles.activeBookLine]} />
-        <View style={[iconStyles.bookLine, active && iconStyles.activeBookLine, { width: 10 }]} />
-      </View>
-    </View>
-  );
-}
-
-const iconStyles = StyleSheet.create({
-  base: {
-    width: 32,
-    height: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 16,
-  },
-  activeContainer: {
-    backgroundColor: `${Colors.primaryContainer}22`,
-  },
-  homeRoof: {
-    width: 0,
-    height: 0,
-    borderLeftWidth: 8,
-    borderRightWidth: 8,
-    borderBottomWidth: 7,
-    borderLeftColor: 'transparent',
-    borderRightColor: 'transparent',
-    borderBottomColor: Colors.onSurfaceVariant,
-    marginBottom: 1,
-  },
-  activeIcon: {
-    borderBottomColor: Colors.primary,
-  },
-  homeBody: {
-    width: 10,
-    height: 8,
-    backgroundColor: Colors.onSurfaceVariant,
-    borderRadius: 1,
-  },
-  activeBody: {
-    backgroundColor: Colors.primary,
-  },
-  scanOuter: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    borderWidth: 2.5,
-    borderColor: Colors.onSurfaceVariant,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  activeScanOuter: {
-    borderColor: Colors.primary,
-  },
-  scanInner: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Colors.onSurfaceVariant,
-  },
-  activeScanInner: {
-    backgroundColor: Colors.primary,
-  },
-  bookCover: {
-    width: 16,
-    height: 18,
-    backgroundColor: Colors.onSurfaceVariant,
-    borderRadius: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 3,
-  },
-  bookLine: {
-    width: 12,
-    height: 2,
-    backgroundColor: Colors.surfaceContainerLow,
-    borderRadius: 1,
-  },
-  activeBookLine: {
-    backgroundColor: Colors.onPrimary,
-  },
-});
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
@@ -150,10 +44,13 @@ export default function TabLayout() {
 
 function CustomTabBar({ state, navigation }: any) {
   const insets = useSafeAreaInsets();
+
+  if (state.routes[state.index]?.name === 'scan') return null;
+
   const tabs = [
-    { key: 'index', label: 'Home', icon: HomeIcon, route: '/(tabs)/' },
-    { key: 'scan', label: 'Scan', icon: ScanIcon, route: '/(tabs)/scan' },
-    { key: 'learn', label: 'Learn', icon: LearnIcon, route: '/(tabs)/learn' },
+    { key: 'index', label: 'Home',  icon: 'home'  as const, iconOutline: 'home-outline'  as const },
+    { key: 'scan',  label: 'Scan',  icon: 'scan'  as const, iconOutline: 'scan-outline'  as const },
+    { key: 'learn', label: 'Learn', icon: 'book'  as const, iconOutline: 'book-outline'  as const },
   ];
 
   return (
@@ -164,12 +61,10 @@ function CustomTabBar({ state, navigation }: any) {
       ]}
       pointerEvents="box-none"
     >
-      <BlurView intensity={50} tint="light" style={dockStyles.blur}>
-        <View style={dockStyles.dock}>
+      <View style={dockStyles.dock}>
           {state.routes.map((route: any, index: number) => {
             const tab = tabs[index];
             const isActive = state.index === index;
-            const IconComponent = tab?.icon;
 
             return (
               <TouchableOpacity
@@ -181,21 +76,31 @@ function CustomTabBar({ state, navigation }: any) {
                 accessibilityState={{ selected: isActive }}
                 accessibilityLabel={tab?.label}
               >
-                {IconComponent && <IconComponent active={isActive} />}
-                <Typo
-                  variant="labelSm"
-                  style={{
-                    color: isActive ? Colors.primary : Colors.onSurfaceVariant,
-                    marginTop: 2,
-                  }}
-                >
-                  {tab?.label}
-                </Typo>
+                {tab ? (
+                  isActive ? (
+                    <View style={dockStyles.activeCircle}>
+                      <Ionicons name={tab.icon} size={24} color={Colors.onPrimary} />
+                    </View>
+                  ) : (
+                    <>
+                      <Ionicons
+                        name={tab.iconOutline}
+                        size={24}
+                        color={Colors.onSurfaceVariant}
+                      />
+                      <Typo
+                        variant="labelSm"
+                        style={{ color: Colors.onSurfaceVariant, marginTop: 2 }}
+                      >
+                        {tab.label}
+                      </Typo>
+                    </>
+                  )
+                ) : null}
               </TouchableOpacity>
             );
           })}
         </View>
-      </BlurView>
     </View>
   );
 }
@@ -207,13 +112,9 @@ const dockStyles = StyleSheet.create({
     right: Spacing[4],
     zIndex: 100,
   },
-  blur: {
-    borderRadius: BorderRadius.full,
-    overflow: 'hidden',
-  },
   dock: {
     flexDirection: 'row',
-    backgroundColor: `${Colors.surfaceContainerLowest}E6`,
+    backgroundColor: Colors.surfaceContainerLowest,
     borderRadius: BorderRadius.full,
     paddingVertical: Spacing[2],
     paddingHorizontal: Spacing[3],
@@ -227,5 +128,13 @@ const dockStyles = StyleSheet.create({
     justifyContent: 'center',
     minHeight: 48,
     paddingVertical: 4,
+  },
+  activeCircle: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: Colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
