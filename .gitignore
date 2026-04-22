@@ -6,7 +6,11 @@ build/
 *.env.local
 .DS_Store
 ios/
-android/
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+android/app/debug.keystore
 server/node_modules/
 server/dist/
 assets/model/*.tflite
